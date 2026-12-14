@@ -330,9 +330,113 @@ html {
 }
 
 
-/* Dark gradient portfolio theme */
-#home h1 { color: #f8fafc !important; }
-#home p { color: #d5dfef !important; }
-#home .text-center div:last-child { color: #a9bad2 !important; }
-section > div > div:first-child h2 { color: #f1f5f9 !important; }
-.orb { opacity: 0.24; }
+
+/* Dark glassmorphism theme — portfolio-wide */
+:root {
+  --background: #07111f;
+  --foreground: #edf5ff;
+  --card: rgba(15, 29, 50, 0.52);
+  --card-foreground: #edf5ff;
+  --muted-foreground: #b6c5d9;
+  --border: rgba(180, 210, 255, 0.18);
+}
+
+body {
+  color: #edf5ff;
+  background:
+    radial-gradient(ellipse 80% 55% at 12% 0%, rgba(30, 64, 125, 0.42) 0%, transparent 68%),
+    radial-gradient(ellipse 70% 55% at 92% 88%, rgba(14, 116, 144, 0.22) 0%, transparent 68%),
+    linear-gradient(135deg, #050a14 0%, #0a1424 48%, #101d31 100%);
+  background-attachment: fixed;
+}
+
+.glass,
+.glass-dark {
+  background: rgba(13, 25, 43, 0.48);
+  color: #edf5ff;
+  backdrop-filter: blur(20px) saturate(125%);
+  -webkit-backdrop-filter: blur(20px) saturate(125%);
+  border: 1px solid rgba(190, 215, 255, 0.18);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.24), 0 1px 0 rgba(255,255,255,0.10) inset;
+}
+
+.glass-dark {
+  background: rgba(7, 17, 31, 0.38);
+}
+
+.nav-item,
+.mobile-menu {
+  color: #dbeafe;
+}
+.nav-item:hover,
+.nav-item.active {
+  color: #ffffff;
+  background: rgba(96, 165, 250, 0.14);
+}
+
+.btn-glass {
+  color: #eff6ff;
+  background: rgba(15, 35, 60, 0.48);
+  border-color: rgba(160, 200, 255, 0.3);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.btn-glass:hover {
+  color: #ffffff;
+  background: rgba(59, 130, 246, 0.24);
+  border-color: rgba(160, 200, 255, 0.55);
+}
+
+.skill-badge,
+.tab-btn {
+  color: #dbeafe;
+  background: rgba(15, 35, 60, 0.48);
+  border-color: rgba(160, 200, 255, 0.2);
+}
+.tab-btn.active {
+  color: #ffffff;
+}
+.progress-bar {
+  background: rgba(148, 163, 184, 0.22);
+}
+.icon-bubble {
+  background: rgba(17, 38, 64, 0.72);
+  border: 1px solid rgba(180, 210, 255, 0.18);
+  box-shadow: 0 8px 22px rgba(0,0,0,0.2), 0 1px 0 rgba(255,255,255,0.08) inset;
+}
+.contact-card-dark {
+  background: linear-gradient(135deg, rgba(8, 20, 39, 0.92), rgba(18, 48, 83, 0.86));
+  border-color: rgba(190, 215, 255, 0.18);
+}
+
+/* Bright typography for legibility on the dark gradient */
+section h1,
+section h2,
+section h3,
+section h4,
+section p,
+section li,
+section label,
+section small {
+  color: #eaf2ff !important;
+}
+section [style*="#0f172a"],
+section [style*="#334155"],
+section [style*="#475569"],
+section [style*="#64748b"] {
+  color: #c4d2e5 !important;
+}
+section .gradient-text,
+.gradient-text {
+  background: linear-gradient(135deg, #93c5fd 0%, #60a5fa 48%, #a5f3fc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+section [style*="#2563eb"],
+section [style*="#1d4ed8"] {
+  color: #8fc5ff !important;
+}
+.orb {
+  opacity: 0.16;
+}
