@@ -26,13 +26,10 @@
 body {
   font-family: 'Calibri', 'Calibri', 'Calibri', 'Calibri', calibri;
   background:
-    linear-gradient(
-      135deg,
-      rgba(239, 246, 255, 0.68) 0%,
-      rgba(219, 234, 254, 0.58) 50%,
-      rgba(239, 246, 255, 0.68) 100%
-    ),
-    url('./assets/warehouse-background.jpg') center center / cover no-repeat fixed;
+    radial-gradient(ellipse 75% 55% at 15% 8%, rgba(30, 64, 175, 0.28) 0%, transparent 65%),
+    radial-gradient(ellipse 65% 55% at 88% 78%, rgba(8, 145, 178, 0.16) 0%, transparent 65%),
+    linear-gradient(135deg, #050b18 0%, #0b1426 48%, #101f38 100%);
+  background-attachment: fixed;
   color: var(--foreground);
   overflow-x: hidden;
 }
@@ -51,19 +48,20 @@ html {
 
 /* Glass card */
 .glass {
-  background: rgba(255, 255, 255, 0.55);
-  backdrop-filter: blur(16px) saturate(180%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  box-shadow: 0 4px 32px rgba(37, 99, 235, 0.08), 0 1px 0 rgba(255,255,255,0.8) inset;
+  background: rgba(226, 237, 255, 0.88);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18), 0 1px 0 rgba(255,255,255,0.55) inset;
 }
 
 .glass-dark {
-  background: rgba(37, 99, 235, 0.12);
-  backdrop-filter: blur(16px) saturate(180%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-  border: 1px solid rgba(59, 130, 246, 0.3);
-  box-shadow: 0 4px 32px rgba(37, 99, 235, 0.15);
+  background: rgba(12, 28, 52, 0.78);
+  color: #eaf2ff;
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  border: 1px solid rgba(148, 190, 255, 0.22);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22), 0 1px 0 rgba(255,255,255,0.08) inset;
 }
 
 /* Gradient backgrounds */
@@ -330,3 +328,11 @@ html {
 @media (min-width: 769px) {
   .mobile-menu { display: none; }
 }
+
+
+/* Dark gradient portfolio theme */
+#home h1 { color: #f8fafc !important; }
+#home p { color: #d5dfef !important; }
+#home .text-center div:last-child { color: #a9bad2 !important; }
+section > div > div:first-child h2 { color: #f1f5f9 !important; }
+.orb { opacity: 0.24; }
