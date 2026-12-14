@@ -25,7 +25,14 @@
 
 body {
   font-family: 'Calibri', 'Calibri', 'Calibri', 'Calibri', calibri;
-  background: var(--background);
+  background:
+    linear-gradient(
+      135deg,
+      rgba(239, 246, 255, 0.68) 0%,
+      rgba(219, 234, 254, 0.58) 50%,
+      rgba(239, 246, 255, 0.68) 100%
+    ),
+    url('./assets/warehouse-background.jpg') center center / cover no-repeat fixed;
   color: var(--foreground);
   overflow-x: hidden;
 }
