@@ -817,7 +817,7 @@ export default function App() {
   }
 
   return (
-    <div className="bg-white min-h-screen text-black antialiased">
+    <div className="min-h-screen text-black antialiased">
       {/* Decorative orbs */}
       <div
         className="orb w-96 h-96 bg-blue-300/30 top-[-8rem] right-[-4rem] fixed"
