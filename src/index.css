@@ -440,3 +440,119 @@ section [style*="#1d4ed8"] {
 .orb {
   opacity: 0.16;
 }
+
+
+/* Final dark-gradient glass refinement */
+:root {
+  --background: #050b16;
+  --foreground: #edf5ff;
+  --card: rgba(12, 25, 43, 0.42);
+  --card-foreground: #edf5ff;
+  --muted-foreground: #b9c9dd;
+  --border: rgba(190, 215, 255, 0.16);
+}
+
+body {
+  color: #edf5ff !important;
+  background:
+    radial-gradient(ellipse 70% 50% at 18% 0%, rgba(30, 64, 120, 0.26) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 50% at 90% 85%, rgba(8, 105, 130, 0.14) 0%, transparent 72%),
+    linear-gradient(140deg, #030812 0%, #081321 52%, #0b192b 100%) !important;
+  background-attachment: fixed !important;
+}
+
+/* All content surfaces use the same restrained glass language */
+.glass,
+.glass-dark,
+.contact-card-dark,
+.icon-bubble,
+.icon-bubble-dark,
+.skill-badge,
+.tab-btn,
+.progress-bar,
+nav .glass,
+section .glass,
+section .glass-dark {
+  background: rgba(12, 25, 43, 0.42) !important;
+  color: #edf5ff !important;
+  backdrop-filter: blur(18px) saturate(125%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(125%) !important;
+  border: 1px solid rgba(190, 215, 255, 0.16) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18), 0 1px 0 rgba(255,255,255,0.07) inset !important;
+}
+
+/* Convert remaining inline light-filled shapes into dark glass */
+section [style*="rgba(255,255,255"],
+section [style*="rgba(219,234,254"],
+section [style*="rgba(255, 255, 255"],
+section [style*="rgba(219, 234, 254"] {
+  background: rgba(12, 25, 43, 0.42) !important;
+  color: #edf5ff !important;
+  backdrop-filter: blur(18px) saturate(125%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(125%) !important;
+  border-color: rgba(190, 215, 255, 0.16) !important;
+}
+
+/* High-contrast typography throughout every portfolio section */
+body,
+body p,
+body h1,
+body h2,
+body h3,
+body h4,
+body li,
+body label,
+body small,
+body span,
+body strong,
+body div,
+body a,
+body button {
+  color: #eaf2ff !important;
+}
+
+section p,
+section li,
+section small,
+section [style*="#334155"],
+section [style*="#475569"],
+section [style*="#64748b"],
+section [style*="#0f172a"] {
+  color: #c8d7e9 !important;
+}
+
+section h1,
+section h2,
+section h3,
+section h4 {
+  color: #f4f8ff !important;
+}
+
+.gradient-text {
+  background: linear-gradient(120deg, #bfdbfe 0%, #7dd3fc 52%, #a5f3fc 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+}
+
+.btn-primary,
+.btn-primary *,
+.tab-btn.active,
+.tab-btn.active * {
+  color: #ffffff !important;
+}
+
+.btn-glass,
+.btn-glass * {
+  color: #eaf2ff !important;
+}
+
+.nav-item:hover,
+.nav-item.active {
+  color: #ffffff !important;
+  background: rgba(125, 180, 255, 0.12) !important;
+}
+
+.orb {
+  opacity: 0.08 !important;
+}
