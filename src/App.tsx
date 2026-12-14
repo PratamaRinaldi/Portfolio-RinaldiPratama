@@ -1044,31 +1044,6 @@ export default function App() {
                   Batam, Indonesia
                 </span>
               </div>
-              <div
-                className="glass"
-                style={{
-                  position: "absolute",
-                  top: "-1rem",
-                  right: "-1rem",
-                  padding: "0.5rem 1rem",
-                  borderRadius: "1rem",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "0.5rem",
-                  boxShadow: "0 4px 16px rgba(37,99,235,0.15)",
-                }}
-              >
-                <IconBriefcase size={15} />
-                <span
-                  style={{
-                    fontSize: "0.8rem",
-                    fontWeight: 600,
-                    color: "#1d4ed8",
-                  }}
-                >
-                  Schneider Electric
-                </span>
-              </div>
             </div>
           </div>
         </div>
