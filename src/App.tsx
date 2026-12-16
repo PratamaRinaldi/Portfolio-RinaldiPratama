@@ -893,158 +893,174 @@ export default function App() {
         )}
       </nav>
 
-      {/* ── HERO ── */}
+      {/* ── HERO / EXECUTIVE OVERVIEW ── */}
       <section
         id="home"
-        className="black-h-screen flex items-center justify-center px-6 pt-28 pb-16"
+        className="min-h-screen flex items-center justify-center px-4 sm:px-6 pt-28 pb-16"
       >
-        <div className="max-w-5xl w-full mx-auto grid md:grid-cols-2 gap-12 items-center">
-          <div className="space-y-6 animate-fade-up">
-            <div
-              className="inline-flex items-center gap-2 glass-dark rounded-full px-4 py-2 text-sm text-blue-700"
-              style={{ fontWeight: 500 }}
-            >
-              <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-              Available for new opportunities
+        <div className="relative max-w-6xl w-full mx-auto overflow-hidden rounded-[2rem] border border-blue-200/20 bg-slate-900/35 shadow-[0_28px_90px_rgba(0,0,0,0.32)] backdrop-blur-2xl">
+          <div className="pointer-events-none absolute -top-32 -right-24 h-80 w-80 rounded-full bg-blue-500/15 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-36 left-1/3 h-80 w-80 rounded-full bg-cyan-400/10 blur-3xl" />
+
+          <div className="relative flex items-center justify-between border-b border-white/10 px-6 py-5 sm:px-9">
+            <div className="flex items-center gap-3 text-sm font-medium tracking-wide text-blue-100/90">
+              <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.9)]" />
+              HELLO, WELCOME TO MY PORTFOLIO
             </div>
-            <h1
-              style={{
-                fontWeight: 700,
-                fontSize: "clamp(2.5rem, 6vw, 3.75rem)",
-                lineHeight: 1.1,
-                color: "#0f172a",
-              }}
+            <a
+              href="mailto:rinaldiritonga19@gmail.com?subject=Professional%20Opportunity"
+              className="btn-glass inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs sm:text-sm"
+              aria-label="Contact Rinaldi by email"
             >
-              Rinaldi
-              <br />
-              <span className="gradient-text">Pratama</span>
-              <br />
-              Ritonga
-            </h1>
-            <div
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "0.5rem",
-                color: "#2563eb",
-                fontFamily: "Calibri, monospace",
-                fontSize: "0.85rem",
-              }}
-            >
-              Logistic Trainer &amp; Improvement Specialist
-            </div>
-            <p
-              style={{ color: "#475569", lineHeight: 1.75, maxWidth: "40rem" }}
-            >
-              Strong project management skills with a track record of planning,
-              executing, and monitoring improvement initiatives involving
-              cross-functional teams and external suppliers. Proficient in data
-              analysis for performance tracking, cost control, and continuous
-              improvement. Competent and responsible in the logistics
-              operational process, skilled in collaborating with teams from
-              other departments to develop and implement digital solutions that
-              improve operation visibility, efficiency, and accuracy.
-            </p>
-            <div className="flex flex-wrap gap-3 pt-2">
-              <button
-                onClick={() => scrollTo("Projects")}
-                className="btn-primary flex items-center gap-2"
-              >
-                <IconFolder size={17} color="#fff" /> View My Work
-              </button>
-              <button
-                onClick={() => scrollTo("Contact")}
-                className="btn-glass flex items-center gap-2"
-              >
-                <IconMail size={17} /> Get In Touch
-              </button>
-              <a
-                href={berkasCV}
-                download="CV_Rinaldi_Pratama.pdf"
-                className="btn-glass flex items-center gap-2"
-              >
-                <IconDownload size={17} /> Download CV
-              </a>
-            </div>
-            <div className="flex items-center gap-8 pt-2">
-              {[
-                { label: "4+", sub: "Years Exp." },
-                { label: "6+", sub: "Projects" },
-                { label: "6+", sub: "Certifications" },
-              ].map((s) => (
-                <div key={s.label} className="text-center">
-                  <div
-                    className="gradient-text"
-                    style={{ fontWeight: 700, fontSize: "1.75rem" }}
-                  >
-                    {s.label}
-                  </div>
-                  <div
-                    style={{
-                      color: "#64748b",
-                      fontSize: "0.75rem",
-                      marginTop: "0.125rem",
-                    }}
-                  >
-                    {s.sub}
-                  </div>
-                </div>
-              ))}
-            </div>
+              <IconMail size={15} />
+              Contact me
+              <span className="h-2 w-2 rounded-full bg-emerald-400" />
+            </a>
           </div>
-          <div className="flex justify-center">
-            <div style={{ position: "relative" }}>
-              <div
-                className="glass"
-                style={{
-                  width: "17rem",
-                  height: "17rem",
-                  borderRadius: "1.5rem",
-                  overflow: "hidden",
-                  boxShadow: "0 24px 64px rgba(37,99,235,0.3)",
-                  border: "3px solid rgba(191,219,254,0.6)",
-                }}
-              >
+
+          <div className="relative grid items-center gap-10 px-6 py-9 sm:px-9 sm:py-12 lg:grid-cols-[1.25fr_0.75fr] lg:gap-14 lg:px-16 lg:py-14">
+            <div className="min-w-0 animate-fade-up">
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-300/20 bg-emerald-300/[0.07] px-4 py-2 text-xs font-semibold tracking-wide text-emerald-200">
+                <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
+                AVAILABLE FOR NEW OPPORTUNITIES
+              </div>
+
+              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.24em] text-blue-200/75">
+                Warehouse Operations · Continuous Improvement
+              </p>
+              <h1 className="max-w-3xl text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
+                Rinaldi Pratama
+                <span className="gradient-text block">Ritonga.</span>
+              </h1>
+              <h2 className="mt-5 text-lg font-semibold leading-relaxed text-blue-100 sm:text-xl">
+                Logistic Trainer &amp; Improvement Specialist
+              </h2>
+              <p className="mt-5 max-w-2xl text-sm leading-7 text-slate-200/85 sm:text-base">
+                I drive warehouse operational excellence through structured
+                improvement projects, data analysis, and digital solutions.
+                Passionate about simplifying processes, improving visibility,
+                and building more efficient supply chain operations through
+                cross-functional collaboration.
+              </p>
+
+              <div className="mt-7 flex flex-wrap gap-2">
+                {["Warehouse Operations", "Kaizen & Lean", "Digitalization", "Data Analytics"].map((item) => (
+                  <button
+                    key={item}
+                    type="button"
+                    onClick={() => scrollTo("Skills")}
+                    className="rounded-full border border-blue-200/20 bg-white/[0.045] px-3 py-1.5 text-xs font-medium text-blue-100/90 transition hover:border-cyan-200/50 hover:bg-cyan-300/10 focus:outline-none focus:ring-2 focus:ring-cyan-300/60"
+                    aria-label={`Explore ${item} skills`}
+                  >
+                    {item}
+                  </button>
+                ))}
+              </div>
+
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => scrollTo("Projects")}
+                  className="btn-primary inline-flex items-center gap-2 rounded-xl px-6 py-3.5"
+                >
+                  <IconFolder size={17} color="#fff" />
+                  Explore My Projects
+                  <span aria-hidden="true">→</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollTo("Experience")}
+                  className="btn-glass inline-flex items-center gap-2 rounded-xl px-5 py-3.5"
+                >
+                  <IconBriefcase size={17} />
+                  Career Journey
+                </button>
+                <a
+                  href={berkasCV}
+                  download="CV_Rinaldi_Pratama.pdf"
+                  className="btn-glass inline-flex items-center gap-2 rounded-xl px-5 py-3.5"
+                >
+                  <IconDownload size={17} />
+                  Download CV
+                </a>
+              </div>
+
+              <div className="mt-10 grid max-w-xl grid-cols-3 gap-3">
+                {[
+                  { value: "4+", label: "Years Experience", target: "Experience" },
+                  { value: "6+", label: "Improvement Projects", target: "Projects" },
+                  { value: "6+", label: "Certifications", target: "Certificates" },
+                ].map((stat) => (
+                  <button
+                    key={stat.label}
+                    type="button"
+                    onClick={() => scrollTo(stat.target)}
+                    className="group rounded-2xl border border-white/10 bg-white/[0.045] px-3 py-4 text-left backdrop-blur-lg transition hover:-translate-y-1 hover:border-blue-300/40 hover:bg-blue-400/[0.09] focus:outline-none focus:ring-2 focus:ring-blue-300/60"
+                    aria-label={`Go to ${stat.label}`}
+                  >
+                    <span className="gradient-text block text-2xl font-bold sm:text-3xl">{stat.value}</span>
+                    <span className="mt-1 block text-[10px] leading-4 text-slate-300/80 sm:text-xs">{stat.label}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="relative mx-auto w-full max-w-[22rem] lg:max-w-[25rem]">
+              <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-blue-400/20 via-cyan-300/10 to-transparent blur-2xl" />
+              <div className="relative overflow-hidden rounded-[1.8rem] border border-white/20 bg-slate-800/60 shadow-[0_24px_70px_rgba(0,0,0,0.35)]">
+                <div className="absolute inset-0 bg-gradient-to-b from-blue-300/10 via-transparent to-slate-950/50" />
                 <img
                   src={fotoProfil}
-                  alt="Rinaldi Pratama Ritonga"
-                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                  alt="Portrait of Rinaldi Pratama Ritonga"
+                  className="relative aspect-[4/5] w-full object-cover object-center"
                 />
-                <div
-                  style={{
-                    position: "absolute",
-                    inset: 0,
-                    background:
-                      "linear-gradient(to top, rgba(15,33,88,0.45) 0%, transparent 50%)",
-                  }}
-                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/95 via-slate-950/55 to-transparent p-6 pt-20">
+                  <p className="text-lg font-bold text-white">Rinaldi Pratama Ritonga</p>
+                  <p className="mt-1 text-xs text-blue-100/80">Logistics · Improvement · Digital Solutions</p>
+                </div>
               </div>
-              <div
-                className="glass"
-                style={{
-                  position: "absolute",
-                  bottom: "-1rem",
-                  left: "-1.5rem",
-                  padding: "0.5rem 1rem",
-                  borderRadius: "1rem",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "0.5rem",
-                  boxShadow: "0 4px 16px rgba(37,99,235,0.15)",
-                }}
-              >
-                <IconLocation size={16} />
-                <span
-                  style={{
-                    fontSize: "0.8rem",
-                    fontWeight: 600,
-                    color: "#1d4ed8",
-                  }}
-                >
-                  Batam, Indonesia
+
+              <div className="glass-dark absolute -left-5 top-8 hidden items-center gap-3 rounded-2xl px-4 py-3 shadow-xl sm:flex">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-400/15 text-blue-200">
+                  <IconTarget size={19} color="#93c5fd" />
+                </span>
+                <span>
+                  <span className="block text-[10px] uppercase tracking-wider text-slate-300/70">Focus</span>
+                  <span className="block text-xs font-semibold text-white">Process Excellence</span>
                 </span>
               </div>
+
+              <div className="glass-dark absolute -right-4 bottom-20 hidden items-center gap-3 rounded-2xl px-4 py-3 shadow-xl sm:flex">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-cyan-300/10 text-cyan-200">
+                  <IconBulb size={19} color="#a5f3fc" />
+                </span>
+                <span>
+                  <span className="block text-[10px] uppercase tracking-wider text-slate-300/70">Approach</span>
+                  <span className="block text-xs font-semibold text-white">Data-Driven Ideas</span>
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => scrollTo("Contact")}
+                className="glass-dark mt-5 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-medium text-blue-100 transition hover:border-blue-300/40 hover:bg-blue-400/10 focus:outline-none focus:ring-2 focus:ring-blue-300/60"
+              >
+                <IconLocation size={16} />
+                Batam, Indonesia
+                <span className="ml-auto text-xs text-blue-200/70">Let’s connect ↗</span>
+              </button>
             </div>
+          </div>
+
+          <div className="relative flex flex-col gap-3 border-t border-white/10 px-6 py-4 text-xs text-slate-300/65 sm:flex-row sm:items-center sm:justify-between sm:px-9">
+            <span>Turning operational challenges into measurable improvements.</span>
+            <button
+              type="button"
+              onClick={() => scrollTo("About")}
+              className="inline-flex items-center gap-2 self-start font-semibold text-blue-200 transition hover:text-white sm:self-auto"
+            >
+              Discover more about me <span aria-hidden="true">↓</span>
+            </button>
           </div>
         </div>
       </section>
