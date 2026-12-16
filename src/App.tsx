@@ -869,8 +869,8 @@ export default function App() {
               <img src={fotoProfil} alt="Rinaldi Pratama Ritonga" className="h-full w-full object-cover object-center" />
             </span>
             <span className="min-w-0">
-              <span className="block truncate text-base font-semibold text-white">Rinaldi Pratama</span>
-              <span className="mt-1 block text-xs text-slate-400">Logistic Trainer</span>
+              <span className="block text-sm font-semibold leading-snug text-white">Rinaldi Pratama Ritonga</span>
+              <span className="mt-1 block text-[11px] leading-snug text-slate-400">Logistic Trainer &amp; Continuous Improvement</span>
             </span>
           </button>
 
@@ -1139,8 +1139,8 @@ export default function App() {
           <SectionTitle label="About Me" title="Who I Am" />
           <div className="grid md:grid-cols-3 gap-6 mt-12">
             <div className="md:col-span-2 glass rounded-2xl p-8 space-y-4">
-              <div className="space-y-4 text-right">
-                <p style={{ color: "#cbd5e1", lineHeight: 1.85 }}>
+              <div className="space-y-4 text-justify">
+                <p style={{ color: "#cbd5e1", lineHeight: 1.85, textAlign: "justify" as const }}>
                   I'm a results-driven{" "}
                   <strong style={{ color: "#93c5fd" }}>
                     Logistic Trainer and Improvement Specialist
@@ -1149,14 +1149,14 @@ export default function App() {
                   planning, executing, and monitoring improvement initiatives
                   involving cross-functional teams and external suppliers.
                 </p>
-                <p style={{ color: "#cbd5e1", lineHeight: 1.85 }}>
+                <p style={{ color: "#cbd5e1", lineHeight: 1.85, textAlign: "justify" as const }}>
                   Proficient in data analysis for performance tracking, cost
                   control, and continuous improvement through the{" "}
                   <strong style={{ color: "#93c5fd" }}>Kaizen methodology</strong>
                   . Experienced in managing budget releases and purchase
                   requisition control.
                 </p>
-                <p style={{ color: "#cbd5e1", lineHeight: 1.85 }}>
+                <p style={{ color: "#cbd5e1", lineHeight: 1.85, textAlign: "justify" as const }}>
                   Skilled in collaborating with teams across departments to
                   develop and implement{" "}
                   <strong style={{ color: "#93c5fd" }}>digital solutions</strong>{" "}
