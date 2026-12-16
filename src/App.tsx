@@ -1139,28 +1139,30 @@ export default function App() {
           <SectionTitle label="About Me" title="Who I Am" />
           <div className="grid md:grid-cols-3 gap-6 mt-12">
             <div className="md:col-span-2 glass rounded-2xl p-8 space-y-4">
-              <p style={{ color: "#475569", lineHeight: 1.75 }}>
-                I'm a results-driven{" "}
-                <strong style={{ color: "#1d4ed8" }}>
-                  Logistic Trainer and Improvement Specialist
-                </strong>{" "}
-                with strong project management skills and a track record of
-                planning, executing, and monitoring improvement initiatives
-                involving cross-functional teams and external suppliers.
-              </p>
-              <p style={{ color: "#475569", lineHeight: 1.75 }}>
-                Proficient in data analysis for performance tracking, cost
-                control, and continuous improvement through the{" "}
-                <strong style={{ color: "#1d4ed8" }}>Kaizen methodology</strong>
-                . Experienced in managing budget releases and purchase
-                requisition control.
-              </p>
-              <p style={{ color: "#475569", lineHeight: 1.75 }}>
-                Skilled in collaborating with teams across departments to
-                develop and implement{" "}
-                <strong style={{ color: "#1d4ed8" }}>digital solutions</strong>{" "}
-                that improve supply chain visibility, efficiency, and accuracy.
-              </p>
+              <div className="space-y-4 text-right">
+                <p style={{ color: "#cbd5e1", lineHeight: 1.85 }}>
+                  I'm a results-driven{" "}
+                  <strong style={{ color: "#93c5fd" }}>
+                    Logistic Trainer and Improvement Specialist
+                  </strong>{" "}
+                  with strong project management skills and a track record of
+                  planning, executing, and monitoring improvement initiatives
+                  involving cross-functional teams and external suppliers.
+                </p>
+                <p style={{ color: "#cbd5e1", lineHeight: 1.85 }}>
+                  Proficient in data analysis for performance tracking, cost
+                  control, and continuous improvement through the{" "}
+                  <strong style={{ color: "#93c5fd" }}>Kaizen methodology</strong>
+                  . Experienced in managing budget releases and purchase
+                  requisition control.
+                </p>
+                <p style={{ color: "#cbd5e1", lineHeight: 1.85 }}>
+                  Skilled in collaborating with teams across departments to
+                  develop and implement{" "}
+                  <strong style={{ color: "#93c5fd" }}>digital solutions</strong>{" "}
+                  that improve supply chain visibility, efficiency, and accuracy.
+                </p>
+              </div>
               <div className="pt-4 grid grid-cols-2 gap-3">
                 {[
                   {
