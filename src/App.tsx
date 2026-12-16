@@ -817,7 +817,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen text-black antialiased">
+    <div className="min-h-screen text-black antialiased lg:pl-64">
       {/* Decorative orbs */}
       <div
         className="orb w-96 h-96 bg-blue-300/30 top-[-8rem] right-[-4rem] fixed"
@@ -832,62 +832,113 @@ export default function App() {
         style={{ animationDelay: "4s" }}
       />
 
-      {/* ── NAV ── */}
-      <nav className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-4xl">
-        <div className="glass rounded-2xl px-4 py-3 flex items-center justify-between">
-          <span
-            style={{
-              fontWeight: 800,
-              color: "#1d4ed8",
-              fontSize: "1.25rem",
-              letterSpacing: "-0.02em",
-            }}
+      {/* ── LEFT SIDEBAR NAVIGATION ── */}
+      <nav className="fixed left-5 top-1/2 z-50 hidden w-56 -translate-y-1/2 lg:block">
+        <div className="glass flex max-h-[calc(100vh-2.5rem)] flex-col rounded-[1.75rem] border border-blue-200/20 p-4 shadow-[0_20px_70px_rgba(0,0,0,0.28)] backdrop-blur-2xl">
+          <button
+            type="button"
+            onClick={() => scrollTo("Home")}
+            className="mb-7 border-b border-white/10 px-3 pb-5 text-left"
+            aria-label="Go to home overview"
           >
-            PORTOFOLIO<span style={{ color: "#60a5fa" }}>.</span>
-          </span>
-          <div className="desktop-nav flex items-center gap-3">
-            {NAV_LINKS.map((l) => (
+            <span className="block text-xl font-extrabold tracking-tight text-white">
+              PORTFOLIO<span className="text-cyan-300">.</span>
+            </span>
+            <span className="mt-1 block text-[10px] uppercase tracking-[0.2em] text-blue-100/55">
+              Rinaldi Pratama Ritonga
+            </span>
+          </button>
+
+          <div className="flex flex-col gap-1">
+            {NAV_LINKS.map((l, index) => (
               <button
                 key={l}
-                onClick={() => scrollTo(l)}
-                className={`nav-item ${activeSection === l ? "active" : ""}`}
+                type="button"
+                onClick={() => {
+                  setActiveSection(l)
+                  scrollTo(l)
+                }}
+                aria-current={activeSection === l ? "page" : undefined}
+                className={`group flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-cyan-300/60 ${
+                  activeSection === l
+                    ? "border border-blue-300/25 bg-blue-500/20 text-white shadow-[inset_3px_0_0_#60a5fa]"
+                    : "border border-transparent text-blue-100/70 hover:border-white/10 hover:bg-white/[0.06] hover:text-white"
+                }`}
               >
-                {l}
+                <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[10px] font-bold tracking-wide transition ${
+                  activeSection === l
+                    ? "bg-blue-400/20 text-cyan-200"
+                    : "bg-white/[0.06] text-blue-100/45 group-hover:text-blue-100"
+                }`}>
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span>{l}</span>
+                {activeSection === l && (
+                  <span className="ml-auto h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_10px_rgba(103,232,249,0.8)]" />
+                )}
               </button>
             ))}
           </div>
+
           <a
-            href="mailto:rinaldiritonga19@gmail.com"
-            className="btn-primary hidden md:flex items-center gap-2"
-            style={{ padding: "0.5rem 1.25rem", fontSize: "0.875rem" }}
+            href="mailto:rinaldiritonga19@gmail.com?subject=Professional%20Opportunity"
+            className="btn-primary mt-6 flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold"
           >
-            <IconMail size={15} color="#fff" /> Hire Me
+            <IconMail size={16} color="#fff" /> Hire Me
           </a>
+          <p className="mt-4 text-center text-[10px] tracking-wide text-blue-100/40">
+            WAREHOUSE · IMPROVEMENT · DIGITAL
+          </p>
+        </div>
+      </nav>
+
+      {/* ── MOBILE TOP NAVIGATION ── */}
+      <nav className="fixed left-3 right-3 top-3 z-50 lg:hidden">
+        <div className="glass flex items-center justify-between rounded-2xl border border-blue-200/20 px-4 py-3 shadow-xl backdrop-blur-2xl">
           <button
-            className="mobile-menu p-2 rounded-xl text-blue-700"
+            type="button"
+            onClick={() => scrollTo("Home")}
+            className="text-left text-lg font-extrabold tracking-tight text-white"
+          >
+            PORTFOLIO<span className="text-cyan-300">.</span>
+          </button>
+          <button
+            type="button"
+            className="rounded-xl p-2 text-blue-100 transition hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-cyan-300/60"
             onClick={() => setMobileOpen((o) => !o)}
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileOpen}
           >
             {mobileOpen ? <IconClose /> : <IconMenu />}
           </button>
         </div>
         {mobileOpen && (
-          <div className="glass rounded-2xl mt-2 p-4 flex flex-col gap-1 md:hidden">
-            {NAV_LINKS.map((l) => (
+          <div className="glass mt-2 flex flex-col gap-1 rounded-2xl border border-blue-200/20 p-3 shadow-xl backdrop-blur-2xl">
+            {NAV_LINKS.map((l, index) => (
               <button
                 key={l}
-                onClick={() => scrollTo(l)}
-                className={`nav-item text-left w-full ${
-                  activeSection === l ? "active" : ""
+                type="button"
+                onClick={() => {
+                  setActiveSection(l)
+                  scrollTo(l)
+                }}
+                aria-current={activeSection === l ? "page" : undefined}
+                className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-medium transition ${
+                  activeSection === l
+                    ? "bg-blue-500/20 text-white"
+                    : "text-blue-100/75 hover:bg-white/[0.06] hover:text-white"
                 }`}
               >
+                <span className="text-[10px] font-bold text-cyan-200/65">{String(index + 1).padStart(2, "0")}</span>
                 {l}
+                {activeSection === l && <span className="ml-auto h-1.5 w-1.5 rounded-full bg-cyan-300" />}
               </button>
             ))}
             <a
-              href="mailto:rinaldiritonga19@gmail.com"
-              className="btn-primary mt-2 text-center flex items-center justify-center gap-2"
+              href="mailto:rinaldiritonga19@gmail.com?subject=Professional%20Opportunity"
+              className="btn-primary mt-2 flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold"
             >
-              <IconMail size={15} color="#fff" /> Hire Me
+              <IconMail size={16} color="#fff" /> Hire Me
             </a>
           </div>
         )}
