@@ -551,7 +551,7 @@ const SKILLS = {
 const EXPERIENCES = [
   {
     company: "PT Schneider Electric Manufacturing Batam",
-    role: "Logistic Trainer & Improvement Logistic Area",
+    role: "Logistic Trainer & Continuous Improvement",
     period: "November 2025 – Present",
     current: true,
     bullets: [
@@ -1001,7 +1001,7 @@ export default function App() {
                 <span className="gradient-text block">Ritonga.</span>
               </h1>
               <h2 className="mt-5 text-lg font-semibold leading-relaxed text-blue-100 sm:text-xl">
-                Logistic Trainer &amp; Improvement Specialist
+                Logistic Trainer &amp; Continuous Improvement
               </h2>
               <p className="mt-5 max-w-2xl text-sm leading-7 text-slate-200/85 sm:text-base">
                 I drive warehouse operational excellence through structured
@@ -1143,7 +1143,7 @@ export default function App() {
                 <p style={{ color: "#cbd5e1", lineHeight: 1.85, textAlign: "justify" as const }}>
                   I'm a results-driven{" "}
                   <strong style={{ color: "#93c5fd" }}>
-                    Logistic Trainer and Improvement Specialist
+                    Logistic Trainer and Continuous Improvement
                   </strong>{" "}
                   with strong project management skills and a track record of
                   planning, executing, and monitoring improvement initiatives
@@ -1972,7 +1972,7 @@ export default function App() {
               fontFamily: "calibri, monospace",
             }}
           >
-            Logistic Trainer & Improvement Specialist · Batam, Indonesia
+            Logistic Trainer & Continuous Improvement · Batam, Indonesia
           </p>
         </div>
       </footer>
