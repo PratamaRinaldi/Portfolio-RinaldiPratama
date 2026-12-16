@@ -486,6 +486,30 @@ function IconLocation({
   )
 }
 
+function NavIcon({ name, active = false }: { name: string; active?: boolean }) {
+  const common = {
+    width: 21,
+    height: 21,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: active ? "#f8fafc" : "currentColor",
+    strokeWidth: 1.8,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    "aria-hidden": true as const,
+  }
+  const paths: Record<string, React.ReactNode> = {
+    Home: <><path d="m3 10 9-7 9 7" /><path d="M5 9v11h14V9" /></>,
+    About: <><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></>,
+    Experience: <><rect x="3" y="7" width="18" height="14" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2" /></>,
+    Projects: <><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></>,
+    Skills: <><path d="M4 19V5M4 19h17" /><rect x="7" y="11" width="3" height="6" rx="1" /><rect x="13" y="7" width="3" height="10" rx="1" /><rect x="19" y="3" width="2" height="14" rx="1" /></>,
+    Certificates: <><path d="M6 3h12v18l-6-4-6 4z" /><path d="m9 9 2 2 4-4" /></>,
+    Contact: <><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3H13a8.5 8.5 0 0 1 8 8z" /></>,
+  }
+  return <svg {...common}>{paths[name] || paths.Home}</svg>
+}
+
 // ─── Data ────────────────────────────────────────────────────────────────────
 const NAV_LINKS = [
   "Home",
@@ -833,24 +857,25 @@ export default function App() {
       />
 
       {/* ── LEFT SIDEBAR NAVIGATION ── */}
-      <nav className="fixed left-5 top-1/2 z-50 hidden w-56 -translate-y-1/2 lg:block">
-        <div className="glass flex max-h-[calc(100vh-2.5rem)] flex-col rounded-[1.75rem] border border-blue-200/20 p-4 shadow-[0_20px_70px_rgba(0,0,0,0.28)] backdrop-blur-2xl">
+      <nav className="fixed left-5 top-1/2 z-50 hidden w-64 -translate-y-1/2 lg:block">
+        <div className="glass flex max-h-[calc(100vh-2.5rem)] flex-col rounded-[1.65rem] border border-white/10 bg-slate-950/75 p-4 shadow-[0_24px_80px_rgba(0,0,0,0.45)] backdrop-blur-2xl">
           <button
             type="button"
             onClick={() => scrollTo("Home")}
-            className="mb-7 border-b border-white/10 px-3 pb-5 text-left"
+            className="mb-8 flex items-center gap-4 px-2 py-2 text-left"
             aria-label="Go to home overview"
           >
-            <span className="block text-xl font-extrabold tracking-tight text-white">
-              PORTFOLIO<span className="text-cyan-300">.</span>
+            <span className="h-14 w-14 shrink-0 overflow-hidden rounded-full border-2 border-white/80 bg-slate-800 shadow-lg">
+              <img src={fotoProfil} alt="Rinaldi Pratama Ritonga" className="h-full w-full object-cover object-center" />
             </span>
-            <span className="mt-1 block text-[10px] uppercase tracking-[0.2em] text-blue-100/55">
-              Rinaldi Pratama Ritonga
+            <span className="min-w-0">
+              <span className="block truncate text-base font-semibold text-white">Rinaldi Pratama</span>
+              <span className="mt-1 block text-xs text-slate-400">Logistic Trainer</span>
             </span>
           </button>
 
           <div className="flex flex-col gap-1">
-            {NAV_LINKS.map((l, index) => (
+            {NAV_LINKS.map((l) => (
               <button
                 key={l}
                 type="button"
@@ -859,22 +884,16 @@ export default function App() {
                   scrollTo(l)
                 }}
                 aria-current={activeSection === l ? "page" : undefined}
-                className={`group flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-cyan-300/60 ${
+                className={`group flex w-full items-center gap-4 rounded-xl border px-4 py-3 text-left text-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-400/60 ${
                   activeSection === l
-                    ? "border border-blue-300/25 bg-blue-500/20 text-white shadow-[inset_3px_0_0_#60a5fa]"
-                    : "border border-transparent text-blue-100/70 hover:border-white/10 hover:bg-white/[0.06] hover:text-white"
+                    ? "border-white/[0.08] bg-white/[0.09] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]"
+                    : "border-transparent bg-transparent text-slate-400 hover:bg-white/[0.045] hover:text-slate-100"
                 }`}
               >
-                <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[10px] font-bold tracking-wide transition ${
-                  activeSection === l
-                    ? "bg-blue-400/20 text-cyan-200"
-                    : "bg-white/[0.06] text-blue-100/45 group-hover:text-blue-100"
-                }`}>
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <span>{l}</span>
+                <NavIcon name={l} active={activeSection === l} />
+                <span className="font-medium">{l}</span>
                 {activeSection === l && (
-                  <span className="ml-auto h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_10px_rgba(103,232,249,0.8)]" />
+                  <span className="ml-auto h-1.5 w-1.5 rounded-full bg-blue-300 shadow-[0_0_10px_rgba(147,197,253,0.7)]" />
                 )}
               </button>
             ))}
@@ -882,25 +901,23 @@ export default function App() {
 
           <a
             href="mailto:rinaldiritonga19@gmail.com?subject=Professional%20Opportunity"
-            className="btn-primary mt-6 flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold"
+            className="btn-primary mt-7 flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold"
           >
             <IconMail size={16} color="#fff" /> Hire Me
           </a>
-          <p className="mt-4 text-center text-[10px] tracking-wide text-blue-100/40">
-            WAREHOUSE · IMPROVEMENT · DIGITAL
-          </p>
         </div>
       </nav>
 
       {/* ── MOBILE TOP NAVIGATION ── */}
       <nav className="fixed left-3 right-3 top-3 z-50 lg:hidden">
-        <div className="glass flex items-center justify-between rounded-2xl border border-blue-200/20 px-4 py-3 shadow-xl backdrop-blur-2xl">
+        <div className="glass flex items-center justify-between rounded-2xl border border-white/10 bg-slate-950/80 px-4 py-3 shadow-xl backdrop-blur-2xl">
           <button
             type="button"
             onClick={() => scrollTo("Home")}
-            className="text-left text-lg font-extrabold tracking-tight text-white"
+            className="flex items-center gap-3 text-left"
           >
-            PORTFOLIO<span className="text-cyan-300">.</span>
+            <img src={fotoProfil} alt="" className="h-9 w-9 rounded-full border border-white/40 object-cover" />
+            <span className="text-base font-bold tracking-tight text-white">Rinaldi<span className="text-blue-300">.</span></span>
           </button>
           <button
             type="button"
@@ -913,8 +930,8 @@ export default function App() {
           </button>
         </div>
         {mobileOpen && (
-          <div className="glass mt-2 flex flex-col gap-1 rounded-2xl border border-blue-200/20 p-3 shadow-xl backdrop-blur-2xl">
-            {NAV_LINKS.map((l, index) => (
+          <div className="glass mt-2 flex flex-col gap-1 rounded-2xl border border-white/10 bg-slate-950/90 p-3 shadow-xl backdrop-blur-2xl">
+            {NAV_LINKS.map((l) => (
               <button
                 key={l}
                 type="button"
@@ -923,15 +940,15 @@ export default function App() {
                   scrollTo(l)
                 }}
                 aria-current={activeSection === l ? "page" : undefined}
-                className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-medium transition ${
+                className={`flex w-full items-center gap-4 rounded-xl px-4 py-3 text-left text-sm transition ${
                   activeSection === l
-                    ? "bg-blue-500/20 text-white"
-                    : "text-blue-100/75 hover:bg-white/[0.06] hover:text-white"
+                    ? "bg-white/[0.09] text-white"
+                    : "text-slate-400 hover:bg-white/[0.05] hover:text-white"
                 }`}
               >
-                <span className="text-[10px] font-bold text-cyan-200/65">{String(index + 1).padStart(2, "0")}</span>
+                <NavIcon name={l} active={activeSection === l} />
                 {l}
-                {activeSection === l && <span className="ml-auto h-1.5 w-1.5 rounded-full bg-cyan-300" />}
+                {activeSection === l && <span className="ml-auto h-1.5 w-1.5 rounded-full bg-blue-300" />}
               </button>
             ))}
             <a
